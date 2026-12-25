@@ -26,13 +26,34 @@
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       margin: 0;
-      background:
-        radial-gradient(ellipse at 82% 8%, rgba(77, 112, 221, .16), transparent 32rem),
-        radial-gradient(ellipse at 8% 40%, rgba(39, 193, 207, .09), transparent 30rem),
-        var(--bg);
+      background: var(--bg);
+      isolation: isolate;
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
+    }
+    /* Animated cloud-network background: decorative only, kept behind all content. */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .72;
+    }
+    .site-header, main, .site-footer { position: relative; z-index: 1; }
+    .site-header { z-index: 20; }
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 12, 26, .10), rgba(7, 12, 26, .34));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ambientCanvas { display: none; }
+      .ambient-vignette { background: transparent; }
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
@@ -167,6 +188,8 @@
   </style>
 </head>
 <body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Kunal Mehta home">
@@ -346,6 +369,146 @@
       });
     });
     document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // Subtle animated network background. No external libraries or image assets required.
+    (() => {
+      const canvas = document.getElementById('ambientCanvas');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!canvas || reducedMotion.matches) return;
+
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let animationFrame = 0;
+      let lastFrame = 0;
+      const frameInterval = 1000 / 30; // Cap animation at 30fps for efficiency.
+      const pointer = { x: -1000, y: -1000, active: false };
+
+      const makeParticles = () => {
+        const count = Math.min(68, Math.max(26, Math.round((width * height) / 22000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - .5) * .24,
+          vy: (Math.random() - .5) * .24,
+          radius: Math.random() * 1.4 + .65,
+          phase: Math.random() * Math.PI * 2
+        }));
+      };
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeParticles();
+      };
+
+      const draw = (time) => {
+        if (time - lastFrame < frameInterval) {
+          animationFrame = requestAnimationFrame(draw);
+          return;
+        }
+        lastFrame = time;
+        ctx.clearRect(0, 0, width, height);
+
+        // Soft, slowly drifting ambient light.
+        const drift = time * .00008;
+        const glowA = ctx.createRadialGradient(
+          width * (.78 + Math.sin(drift) * .08), height * (.18 + Math.cos(drift * .8) * .06), 0,
+          width * .78, height * .2, Math.max(width, height) * .62
+        );
+        glowA.addColorStop(0, 'rgba(50, 115, 220, .13)');
+        glowA.addColorStop(1, 'rgba(50, 115, 220, 0)');
+        ctx.fillStyle = glowA;
+        ctx.fillRect(0, 0, width, height);
+
+        const glowB = ctx.createRadialGradient(
+          width * (.12 + Math.cos(drift * .7) * .06), height * .72, 0,
+          width * .12, height * .72, Math.max(width, height) * .48
+        );
+        glowB.addColorStop(0, 'rgba(25, 174, 190, .09)');
+        glowB.addColorStop(1, 'rgba(25, 174, 190, 0)');
+        ctx.fillStyle = glowB;
+        ctx.fillRect(0, 0, width, height);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+          if (p.y < -12) p.y = height + 12;
+          if (p.y > height + 12) p.y = -12;
+        }
+
+        const connectionDistance = width < 600 ? 105 : 145;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < connectionDistance) {
+              const opacity = (1 - distance / connectionDistance) * .22;
+              ctx.strokeStyle = `rgba(111, 204, 235, ${opacity})`;
+              ctx.lineWidth = .7;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          const pulse = .72 + Math.sin(time * .001 + p.phase) * .22;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(143, 224, 245, .68)';
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = 'rgba(80, 190, 230, .48)';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // A nearby cursor gently brightens the network without affecting page interaction.
+        if (pointer.active) {
+          const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 170);
+          halo.addColorStop(0, 'rgba(85, 195, 230, .07)');
+          halo.addColorStop(1, 'rgba(85, 195, 230, 0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(pointer.x - 170, pointer.y - 170, 340, 340);
+        }
+        animationFrame = requestAnimationFrame(draw);
+      };
+
+      const onMotionPreferenceChange = (event) => {
+        if (event.matches) {
+          cancelAnimationFrame(animationFrame);
+          ctx.clearRect(0, 0, width, height);
+          canvas.style.display = 'none';
+        } else {
+          canvas.style.display = 'block';
+          lastFrame = 0;
+          animationFrame = requestAnimationFrame(draw);
+        }
+      };
+
+      resize();
+      animationFrame = requestAnimationFrame(draw);
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pointermove', (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    })();
   </script>
 </body>
 </html>
