@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Kunal Mehta — BCA_NEW student exploring cloud engineering, AWS, Linux, Python and web technologies.">
+  <title>Kunal Mehta | Cloud &amp; AWS Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1020'/%3E%3Ctext x='50' y='65' font-size='48' text-anchor='middle' fill='%236ee7f9' font-family='Arial'%3EKM%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e1c;
+      --surface: #10182a;
+      --surface-2: #141f35;
+      --text: #f2f6ff;
+      --muted: #a5b1c8;
+      --line: rgba(174, 194, 230, .15);
+      --cyan: #75e6f5;
+      --blue: #9eafff;
+      --green: #9ce8c5;
+      --max: 1120px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(77, 112, 221, .16), transparent 32rem),
+        radial-gradient(ellipse at 8% 40%, rgba(39, 193, 207, .09), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 14, 28, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 13px; color: #07131c; font-weight: 850;
+      background: linear-gradient(135deg, var(--cyan), #a7b4ff);
+      box-shadow: 0 8px 30px rgba(117, 230, 245, .17);
+    }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .92rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta { padding: 10px 16px; border: 1px solid rgba(117, 230, 245, .42); border-radius: 999px; color: var(--cyan) !important; }
+    .menu-toggle { display: none; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 8px 11px; cursor: pointer; }
+    .hero { padding: 104px 0 88px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 480px; height: 480px; right: -180px; top: -130px;
+      border-radius: 50%; border: 1px solid rgba(117, 230, 245, .12);
+      box-shadow: 0 0 0 48px rgba(117,230,245,.018), 0 0 0 96px rgba(117,230,245,.014);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 64px; align-items: center; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: #c6d2e9; background: rgba(17, 27, 47, .65); font-size: .82rem; letter-spacing: .02em; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(156,232,197,.8); }
+    h1 { margin: 24px 0 16px; font-size: clamp(3rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.075em; font-weight: 800; }
+    .gradient-text { background: linear-gradient(100deg, var(--cyan), #b3bdff 78%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.18rem); }
+    .hero-copy strong { color: #e9f2ff; font-weight: 650; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border-radius: 13px; font-weight: 700; font-size: .93rem; border: 1px solid transparent; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #07131c; background: linear-gradient(100deg, var(--cyan), #b1bbff); box-shadow: 0 12px 30px rgba(117,230,245,.13); }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,.025); border-color: var(--line); }
+    .hero-note { margin-top: 20px; color: #8391ad; font-size: .83rem; }
+    .profile-card {
+      position: relative; padding: 26px; border-radius: 28px; border: 1px solid rgba(166, 190, 237, .18);
+      background: linear-gradient(155deg, rgba(24, 38, 65, .92), rgba(13, 22, 39, .94));
+      box-shadow: 0 28px 90px rgba(0,0,0,.28); overflow: hidden;
+    }
+    .profile-card::after { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; right: -80px; top: -95px; background: rgba(117,230,245,.11); filter: blur(4px); }
+    .profile-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .profile-label { color: #92a2bf; text-transform: uppercase; font-size: .72rem; letter-spacing: .16em; }
+    .profile-icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: var(--cyan); background: rgba(117,230,245,.1); border: 1px solid rgba(117,230,245,.2); }
+    .monogram { width: 112px; height: 112px; display: grid; place-items: center; margin: 35px auto 22px; border-radius: 32px; color: #0a1821; font-size: 2.5rem; letter-spacing: -.08em; font-weight: 850; background: linear-gradient(145deg, #8df0ef, #aab5ff); box-shadow: 0 18px 40px rgba(117,230,245,.16); }
+    .profile-name { text-align: center; font-size: 1.55rem; font-weight: 760; letter-spacing: -.04em; }
+    .profile-role { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+    .profile-divider { height: 1px; background: var(--line); margin: 24px 0 18px; }
+    .profile-facts { display: grid; gap: 13px; }
+    .fact { display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: .86rem; }
+    .fact span:first-child { color: #8f9db7; }
+    .fact span:last-child { color: #e1eaff; text-align: right; }
+    section { padding: 82px 0; }
+    .section-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: .17em; font-size: .73rem; font-weight: 800; }
+    .section-title { font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.06em; line-height: 1.1; margin: 10px 0 14px; }
+    .section-intro { max-width: 680px; color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; align-items: start; margin-top: 34px; }
+    .about-text { color: #b7c3d8; font-size: 1.02rem; }
+    .about-text p { margin: 0 0 16px; }
+    .focus-panel { padding: 25px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17, 27, 47, .64); }
+    .focus-panel h3 { margin: 0 0 17px; font-size: 1rem; }
+    .focus-list { display: grid; gap: 14px; }
+    .focus-item { display: flex; gap: 12px; color: #c1cce0; font-size: .91rem; }
+    .check { color: var(--green); flex: 0 0 auto; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .skill { border: 1px solid rgba(160,181,220,.18); background: rgba(20,31,53,.8); color: #d9e5fa; padding: 10px 15px; border-radius: 12px; font-size: .91rem; }
+    .skill small { display: block; color: #8695b2; font-size: .69rem; margin-top: 1px; }
+    .project-card { margin-top: 34px; border-radius: 26px; border: 1px solid rgba(117,230,245,.2); background: linear-gradient(145deg, rgba(19,34,58,.94), rgba(13,21,38,.95)); overflow: hidden; }
+    .project-head { padding: 29px 31px 25px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-bottom: 1px solid var(--line); }
+    .project-type { display: inline-flex; border: 1px solid rgba(158,175,255,.27); background: rgba(158,175,255,.08); color: #c3caff; border-radius: 999px; padding: 6px 11px; font-size: .74rem; font-weight: 700; }
+    .project-head h3 { margin: 13px 0 7px; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.05em; }
+    .project-head p { color: var(--muted); margin: 0; max-width: 730px; }
+    .project-number { font-size: 3.2rem; font-weight: 850; color: rgba(117,230,245,.23); letter-spacing: -.08em; line-height: 1; }
+    .project-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 27px 31px 31px; }
+    .project-body h4 { margin: 0 0 13px; font-size: .9rem; color: #eff5ff; }
+    .feature-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: #b7c4da; font-size: .9rem; }
+    .feature-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .feature-list li::before { content: "↗"; color: var(--cyan); font-weight: 800; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-pills span { color: #c6d5ef; border: 1px solid var(--line); background: rgba(255,255,255,.025); padding: 7px 10px; border-radius: 9px; font-size: .78rem; }
+    .project-disclaimer { margin: 0 31px 28px; padding: 13px 15px; border-left: 2px solid #aab6ff; background: rgba(170,182,255,.06); color: #aebbd3; font-size: .82rem; }
+    .education-card { margin-top: 30px; display: flex; align-items: flex-start; gap: 19px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17,27,47,.65); }
+    .edu-icon { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; color: var(--cyan); background: rgba(117,230,245,.1); }
+    .education-card h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .education-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .edu-year { margin-left: auto; white-space: nowrap; color: var(--cyan); font-size: .84rem; font-weight: 700; }
+    .contact-panel { margin-top: 32px; padding: clamp(25px, 5vw, 44px); border-radius: 27px; border: 1px solid rgba(117,230,245,.22); background: radial-gradient(ellipse at 100% 0%, rgba(117,230,245,.1), transparent 45%), rgba(17,27,47,.78); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact-panel h3 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-email { color: var(--cyan); font-weight: 650; overflow-wrap: anywhere; }
+    .site-footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8290aa; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .back-top { color: #b6c4df; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .profile-card { max-width: 460px; }
+      .about-grid { grid-template-columns: 1fr; gap: 26px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: stretch; gap: 4px; background: rgba(9,14,28,.97); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 5px; }
+      .nav-cta { text-align: center; margin-top: 5px; }
+      .hero { padding: 74px 0 62px; }
+      h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
+      section { padding: 62px 0; }
+      .project-head { padding: 23px 21px 20px; }
+      .project-number { display: none; }
+      .project-body { grid-template-columns: 1fr; gap: 25px; padding: 22px 21px 24px; }
+      .project-disclaimer { margin: 0 21px 22px; }
+      .education-card { flex-wrap: wrap; }
+      .edu-year { margin-left: 67px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Kunal Mehta home">
+        <span class="brand-mark">KM</span><span>Kunal Mehta</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">☰ <span>Menu</span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> BCA_NEW student · Class of 2027</div>
+          <h1>Hi, I'm Kunal.<br><span class="gradient-text">Cloud curious.</span></h1>
+          <p class="hero-copy">I'm an aspiring <strong>Cloud / AWS Engineer</strong> from Delhi, building my foundation in Python, Linux, AWS and web technologies. This is where I share my learning, academic projects and progress.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my project <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="assets/Kunal_Mehta_Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note">Currently focused on strengthening my cloud and software development fundamentals.</p>
+        </div>
+
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="profile-top">
+            <span class="profile-label">Portfolio profile</span>
+            <span class="profile-icon" aria-hidden="true">⌘</span>
+          </div>
+          <div class="monogram" aria-hidden="true">KM</div>
+          <div class="profile-name">Kunal Mehta</div>
+          <div class="profile-role">Aspiring Cloud / AWS Engineer</div>
+          <div class="profile-divider"></div>
+          <div class="profile-facts">
+            <div class="fact"><span>Location</span><span>Delhi, India</span></div>
+            <div class="fact"><span>Education</span><span>BCA_NEW · IGNOU</span></div>
+            <div class="fact"><span>Expected graduation</span><span>2027</span></div>
+            <div class="fact"><span>Current focus</span><span>Cloud &amp; Linux</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-kicker">A little about me</div>
+        <h2 class="section-title">Learning by building,<br>one step at a time.</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I'm Kunal Mehta, a BCA_NEW student at IGNOU. I'm interested in cloud computing and the systems that power modern applications.</p>
+            <p>I'm developing my skills across Python, Linux, AWS and front-end web technologies. I use academic projects to connect concepts such as application design, databases and cloud architecture.</p>
+            <p>My goal is to grow into an entry-level cloud engineering role while continuing to learn, practise and document my work.</p>
+          </div>
+          <div class="focus-panel">
+            <h3>What I'm focusing on</h3>
+            <div class="focus-list">
+              <div class="focus-item"><span class="check">✓</span><span>Building confidence with Linux and command-line workflows.</span></div>
+              <div class="focus-item"><span class="check">✓</span><span>Learning AWS cloud services and deployment concepts.</span></div>
+              <div class="focus-item"><span class="check">✓</span><span>Practising Python and web application fundamentals.</span></div>
+              <div class="focus-item"><span class="check">✓</span><span>Creating projects that demonstrate practical problem-solving.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">Toolbox</div>
+        <h2 class="section-title">Skills &amp; technologies</h2>
+        <p class="section-intro">Technologies I'm learning and working with. I'm continuing to build practical experience in each area.</p>
+        <div class="skills-wrap" aria-label="Technical skills">
+          <span class="skill">Python</span>
+          <span class="skill">AWS</span>
+          <span class="skill">Linux</span>
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-kicker">Selected work</div>
+        <h2 class="section-title">Projects &amp; ideas</h2>
+        <p class="section-intro">A place for my academic and personal work. I'll add more projects as I build and document them.</p>
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <span class="project-type">Academic project · Proposed</span>
+              <h3>CloudStock</h3>
+              <p>Cloud-Based Smart Inventory and Expiry Management System — a proposed web application to help small retailers organise stock, track product batches and monitor expiry dates.</p>
+            </div>
+            <div class="project-number" aria-hidden="true">01</div>
+          </div>
+          <div class="project-body">
+            <div>
+              <h4>Planned system features</h4>
+              <ul class="feature-list">
+                <li>Product catalogue and category management.</li>
+                <li>Stock receipts, issues, damage and adjustments.</li>
+                <li>Batch-level quantity and expiry-date tracking.</li>
+                <li>Low-stock and approaching-expiry alerts.</li>
+                <li>Stock movement history and inventory reports.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Proposed technology stack</h4>
+              <div class="stack-pills">
+                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span>
+                <span>Amazon EC2</span><span>Amazon RDS</span><span>Amazon S3</span><span>CloudFront</span><span>IAM</span><span>CloudWatch</span>
+              </div>
+            </div>
+          </div>
+          <p class="project-disclaimer"><strong>Status:</strong> This is a proposed academic project. The features and AWS services above describe the planned design, not a claim that the application has been completed or deployed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-kicker">Education</div>
+        <h2 class="section-title">My learning path</h2>
+        <div class="education-card">
+          <div class="edu-icon" aria-hidden="true">▤</div>
+          <div>
+            <h3>Bachelor of Computer Applications (BCA_NEW)</h3>
+            <p>Indira Gandhi National Open University (IGNOU)</p>
+            <p>Study Centre: PC Training Institute · Delhi, India</p>
+          </div>
+          <div class="edu-year">Expected 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-kicker">Get in touch</div>
+        <h2 class="section-title">Let's connect.</h2>
+        <div class="contact-panel">
+          <div>
+            <h3>Have an opportunity or a project idea?</h3>
+            <p>I'm interested in connecting about entry-level cloud and IT opportunities.</p>
+            <p style="margin-top:12px"><a class="contact-email" href="mailto:km8595617507@gmail.com">km8595617507@gmail.com</a></p>
+          </div>
+          <a class="btn btn-primary" href="mailto:km8595617507@gmail.com?subject=Hello%20Kunal">Send me an email <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow">2026</span> Kunal Mehta. Built with care.</span>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
