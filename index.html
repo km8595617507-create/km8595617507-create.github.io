@@ -143,6 +143,11 @@
     .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .stack-pills span { color: #c6d5ef; border: 1px solid var(--line); background: rgba(255,255,255,.025); padding: 7px 10px; border-radius: 9px; font-size: .78rem; }
     .project-disclaimer { margin: 0 31px 28px; padding: 13px 15px; border-left: 2px solid #aab6ff; background: rgba(170,182,255,.06); color: #aebbd3; font-size: .82rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 11px; padding: 0 31px 25px; }
+    .project-actions .btn { min-height: 44px; }
+    .project-link-primary { color: #07131c; background: linear-gradient(100deg, var(--cyan), #b1bbff); box-shadow: 0 10px 25px rgba(117,230,245,.12); }
+    .project-link-secondary { color: var(--text); background: rgba(255,255,255,.025); border-color: var(--line); }
+    @media (max-width: 680px) { .project-actions { padding: 0 21px 22px; } }
     .education-card { margin-top: 30px; display: flex; align-items: flex-start; gap: 19px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17,27,47,.65); }
     .edu-icon { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; color: var(--cyan); background: rgba(117,230,245,.1); }
     .education-card h3 { margin: 0 0 4px; font-size: 1.08rem; }
@@ -286,32 +291,38 @@
         <article class="project-card">
           <div class="project-head">
             <div>
-              <span class="project-type">Academic project · Proposed</span>
+              <span class="project-type">Working MVP · Online demonstration</span>
               <h3>CloudStock</h3>
-              <p>Cloud-Based Smart Inventory and Expiry Management System — a proposed web application to help small retailers organise stock, track product batches and monitor expiry dates.</p>
+              <p>Cloud-based inventory and expiry-management application for small retailers. The MVP provides a browser interface backed by a Python API and PostgreSQL database.</p>
             </div>
             <div class="project-number" aria-hidden="true">01</div>
           </div>
           <div class="project-body">
             <div>
-              <h4>Planned system features</h4>
+              <h4>Implemented and tested in the MVP</h4>
               <ul class="feature-list">
-                <li>Product catalogue and category management.</li>
-                <li>Stock receipts, issues, damage and adjustments.</li>
-                <li>Batch-level quantity and expiry-date tracking.</li>
-                <li>Low-stock and approaching-expiry alerts.</li>
-                <li>Stock movement history and inventory reports.</li>
+                <li>Owner registration, sign-in and shop workspace.</li>
+                <li>Product catalogue and inventory dashboard.</li>
+                <li>Stock receipts, issues and quantity adjustments.</li>
+                <li>Batch-level quantities and expiry monitoring.</li>
+                <li>Low-stock / expiry alerts and stock movement history.</li>
+                <li>Audit history for inventory activity.</li>
               </ul>
             </div>
             <div>
-              <h4>Proposed technology stack</h4>
+              <h4>Technology used</h4>
               <div class="stack-pills">
-                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span>
-                <span>Amazon EC2</span><span>Amazon RDS</span><span>Amazon S3</span><span>CloudFront</span><span>IAM</span><span>CloudWatch</span>
+                <span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span>
+                <span>JavaScript</span><span>HTML</span><span>CSS</span><span>Render</span><span>Neon</span>
               </div>
             </div>
           </div>
-          <p class="project-disclaimer"><strong>Status:</strong> This is a proposed academic project. The features and AWS services above describe the planned design, not a claim that the application has been completed or deployed.</p>
+          <div class="project-actions">
+            <a class="btn project-link-primary" href="https://cloudstock-api.onrender.com/" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span></a>
+            <a class="btn project-link-secondary" href="https://github.com/km8595617507-create/CloudStock-MVP" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+            <a class="btn project-link-secondary" href="https://cloudstock-api.onrender.com/docs" target="_blank" rel="noopener noreferrer">API documentation <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="project-disclaimer"><strong>Demo note:</strong> This is a learning MVP, not a production-ready retail system. Use sample or fictional inventory only. The hosted service may sleep when inactive; first load can take longer. AWS deployment is planned learning work, not part of the current hosting setup.</p>
         </article>
       </div>
     </section>
